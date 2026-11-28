@@ -12,7 +12,9 @@ class CourseRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        // Debe ser true. Con false, Laravel rechaza TODA petición con un 403
+        // antes de ejecutar las reglas y el controlador.
+        return true;
     }
 
     /**
@@ -20,7 +22,7 @@ class CourseRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
+    public static function rules(): array
     {
         return [
         // La academia debe existir en la tabla academies.

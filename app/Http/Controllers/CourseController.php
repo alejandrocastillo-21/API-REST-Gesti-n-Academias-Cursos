@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use App\Models\Student;
+use App\Models\Academy;
+use App\Http\Requests\CourseRequest;
+
 
 class CourseController extends Controller
 {
@@ -64,11 +67,6 @@ class CourseController extends Controller
             return response()->json(['message' => 'Curso no encontrado'], 404);
         }
 
-        // $course->academy (sin paréntesis) es la academia del curso.
-        // ->user_id es el dueño de esa academia.
-        if ($course->academy->user_id != $request->user()->id) {
-            return response()->json(['message' => 'No tienes permiso para modificar este curso'], 403);
-        }
 
         $request->validate(CourseRequest::rules());
 

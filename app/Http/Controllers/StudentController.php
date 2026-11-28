@@ -50,9 +50,7 @@ class StudentController extends Controller
         if ($student == null) {
             return response()->json(['message' => 'Estudiante no encontrado'], 404);
         }
-        if ($student->user_id != $request->user()->id) {
-            return response()->json(['message' => 'No tienes permiso para modificar este estudiante'], 403);
-        }
+        
         //recibe el id para que excluya al usuario que se esta editando para no tener problemas con el email
         $request->validate(StudentRequest::rules($id));
 
@@ -67,20 +65,24 @@ class StudentController extends Controller
     }
 
     // Elimina un estudiante existente.
-    public function destroy(Request $request, $id)
-    {
-        $student = Student::find($id);
+    public function destroy($id)
+{
+    //Buscamos el alumno.
+    $student = Student::find($id);
 
-        if ($student == null) {
-            return response()->json(['message' => 'Estudiante no encontrado'], 404);
-        }
-        // Primero el permiso (403)...
-        if ($student->user_id != $request->user()->id) {
-            return response()->json(['message' => 'No tienes permiso para eliminar este estudiante'], 403);
-        }
-
-        $student->delete();
-
-        return response()->json(['message' => 'Estudiante eliminado'], 200);
+    //Si no existe, 404.
+    if ($student == null) {
+        return response()->json(['message' => 'Alumno no encontrado'], 404);
     }
+
+    //Si tiene matrículas, no lo borramos y avisamos con un 409.
+    if ($student->courses->count() > 0) {
+        return response()->json(['message' => 'No se puede eliminar: el alumno está matriculado en cursos'], 409);
+    }
+
+    //Sin matrículas, se puede borrar.
+    $student->delete();
+
+    return response()->json(['message' => 'Alumno eliminado'], 200);
+}
 }

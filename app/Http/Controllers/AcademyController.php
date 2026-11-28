@@ -86,7 +86,6 @@ class AcademyController extends Controller
         // 4. Cambiamos los valores del objeto que ya existe.
         // Ojo: NO usamos "new Academy()", porque no queremos crear otra,
         // sino modificar la que encontramos con find().
-        $academy->user_id = $request->user_id;
         $academy->name = $request->name;
         $academy->description = $request->description;
         $academy->address = $request->address;
